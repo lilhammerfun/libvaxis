@@ -22,6 +22,8 @@ buffer: [1024]u8,
 pub const Options = struct {
     /// Frames per second
     framerate: u8 = 60,
+    /// Enable mouse reporting
+    mouse: bool = true,
 };
 
 /// Create an application. We require stable pointers to do the set up, so this will create an App
@@ -78,7 +80,9 @@ pub fn run(self: *App, widget: vxfw.Widget, opts: Options) anyerror!void {
 
     // NOTE: We don't use pixel mouse anywhere
     vx.caps.sgr_pixels = false;
-    try vx.setMouseMode(tty.writer(), true);
+    if (opts.mouse) {
+        try vx.setMouseMode(tty.writer(), true);
+    }
 
     vxfw.DrawContext.init(vx.screen.width_method);
 
